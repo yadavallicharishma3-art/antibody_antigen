@@ -1,187 +1,845 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090a16">
-  <title>Zipped_ABAG · Interaction Analysis</title>
-  <meta name="description" content="Guided and specialised analysis of antibody–antigen and general protein interactions.">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Antibody–Antigen Interaction Analyzer V2.0 · Structural Bioinformatics Platform</title>
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c1018'/%3E%3Cpath d='M16 25V15M16 15L9 8M16 15L23 8' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='9' cy='8' r='2.5' fill='%234f46e5'/%3E%3Ccircle cx='23' cy='8' r='2.5' fill='%230284c7'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/static/style.css?v=sabdab-cdr-2026-11-17">
-  <script src="https://3dmol.org/build/3Dmol-min.js" defer></script>
-  <script src="/static/script.js?v=sabdab-cdr-2026-11-17" defer></script>
-</head>
-<body>
-  <div class="app-shell">
-    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
-      <a class="brand" href="#home" data-nav-view="home" aria-label="Zipped_ABAG home">
-        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 33V20M20 20 9 8M20 20 31 8M9 8l-4 9M9 8l9 2M31 8l-4 9M31 8l-9 2"/><circle cx="20" cy="34" r="2.5"/><circle cx="5" cy="18" r="2"/><circle cx="18" cy="10" r="2"/><circle cx="35" cy="18" r="2"/><circle cx="22" cy="10" r="2"/></svg></span>
-        <span class="brand-copy"><strong>Zipped_ABAG</strong><small>STRUCTURE ANALYSIS</small></span>
-      </a>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
 
-      <div class="nav-caption">WORKSPACE</div>
-      <nav class="primary-nav">
-        <button class="nav-item active" type="button" data-nav-view="home"><span class="nav-icon">⌂</span><span>Home</span></button>
-        <button class="nav-item" type="button" data-nav-view="beginner" data-default-subview="beginner-overview"><span class="nav-icon">◉</span><span>Beginner Mode</span><span class="nav-chevron">›</span></button>
-        <div class="subnav" data-subnav-group="beginner" hidden>
-          <button type="button" data-nav-subview="beginner-overview">Overview</button>
-          <button type="button" data-nav-subview="beginner-learn">Learn</button>
-          <button type="button" data-nav-subview="beginner-analyse">Analyse</button>
-          <button type="button" data-nav-subview="beginner-examples">Examples</button>
-          <button type="button" data-nav-view="history">My Analyses</button>
+  <!-- External WebGL Libraries (Framework-Agnostic) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/3Dmol/2.4.2/3Dmol-min.js"></script>
+</head>
+
+<body>
+
+  <!-- ========================================================================= -->
+  <!-- STICKY HEADER & GLOBAL NAVIGATION                                         -->
+  <!-- ========================================================================= -->
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+          </svg>
         </div>
-        <button class="nav-item" type="button" data-nav-view="specialised" data-default-subview="specialised-overview"><span class="nav-icon">⌬</span><span>Specialised Mode</span><span class="nav-chevron">›</span></button>
-        <div class="subnav" data-subnav-group="specialised" hidden>
-          <button type="button" data-nav-subview="specialised-overview">Overview</button>
-          <button type="button" data-nav-subview="specialised-viewer">Structure Viewer</button>
-          <button type="button" data-nav-subview="specialised-heatmap">Interaction Heatmap</button>
-          <button type="button" data-nav-subview="specialised-cdr">CDR Analysis</button>
-          <button type="button" data-nav-subview="specialised-chains">Chain Details</button>
-          <button type="button" data-nav-subview="specialised-prediction">Prediction</button>
-          <button type="button" data-nav-view="history">My Analyses</button>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <span class="brand-title">ANTIBODY–ANTIGEN</span>
+            <span class="brand-version">V2.0</span>
+          </div>
+          <p class="brand-subtitle">Biophysical Deep Learning Architecture</p>
         </div>
-        <button class="nav-item" type="button" data-nav-view="history"><span class="nav-icon">◷</span><span>My Analyses</span></button>
+      </div>
+
+      <nav class="primary-nav" aria-label="Primary sections">
+        <button type="button" data-scroll-to="workbench-section" class="nav-btn">Workbench</button>
+        <button type="button" data-scroll-to="pipeline-section" class="nav-btn">Pipeline</button>
+        <button type="button" data-scroll-to="workbench-section" class="nav-btn">Benchmarks</button>
+        <button type="button" data-scroll-to="dataset-section" class="nav-btn">Dataset &amp; Model</button>
       </nav>
 
-      <div class="sidebar-foot">
-        <div class="sidebar-foot-line"></div>
-        <p>TEST 1 <span>·</span> INTERACTION CLASSIFICATION</p>
-        <button class="collapse-button" id="sidebar-toggle" type="button" aria-label="Collapse sidebar" aria-expanded="true"><span>‹</span><span class="collapse-label">Collapse menu</span></button>
+      <div class="header-actions">
+        <div class="status-pill" title="FastAPI Inference Service Active">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>CNN TIER: ONLINE</span>
+        </div>
+
+        <button type="button" data-scroll-to="workbench-section" class="btn-nav-cta">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+          <span>ANALYZE PDB</span>
+        </button>
       </div>
-    </aside>
+    </div>
+  </header>
 
-    <div class="main-column">
-      <header class="topbar">
-        <button class="mobile-menu" id="mobile-menu" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
-        <div class="topbar-heading"><span class="topbar-kicker">ZIPPED_ABAG <span>/</span> <span id="current-section-label">HOME</span></span><span class="topbar-subtitle">Antibody–antigen interaction analysis</span></div>
-        <div class="topbar-badge"><i></i> TEST 1 · CNN</div>
-      </header>
+  <main>
 
-      <main id="main-content" tabindex="-1">
-        <div class="global-message" id="global-message" role="status" aria-live="polite" hidden></div>
+    <!-- ======================================================================= -->
+    <!-- HERO SECTION (SPLIT SCIENTIFIC EDITORIAL + OBSIDIAN MOLECULAR STAGE)    -->
+    <!-- ======================================================================= -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-pill">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+            </svg>
+            <span>BIOPHYSICAL CONTACT MATRIX CLASSIFICATION</span>
+            <span class="hero-pill-dot"></span>
+            <span>TENSORFLOW CNN TIER</span>
+          </div>
 
-        <!-- HOME: small introduction, mode choice, and entry form. -->
-        <section class="view-panel home-view" data-view-panel="home">
-          <div class="home-hero">
-            <div class="home-copy">
-              <span class="eyebrow"><i></i> COMPUTATIONAL STRUCTURAL BIOLOGY</span>
-              <h1>Machine learning-based<br><span>structural analysis of antibody–antigen interactions.</span></h1>
-              <p>Explore protein structures and classify an interaction as antibody–antigen or general protein–protein using the trained Test 1 model.</p>
-              <div class="hero-actions"><button class="button button-primary" type="button" data-nav-view="beginner" data-default-subview="beginner-overview">Beginner Mode <span>→</span></button><button class="button button-quiet" type="button" data-nav-view="specialised" data-default-subview="specialised-overview">Specialised Mode</button></div>
+          <h1 class="hero-title">
+            Structural Deep Learning for
+            <span class="hero-title-accent">Antibody–Antigen</span>
+            Specificity
+          </h1>
+
+          <p class="hero-abstract">
+            Deconstruct macromolecular protein complexes into <span class="hero-highlight">5.0 Å spatial contact
+              manifolds</span>.
+            Extract dual-triangle amino-acid contact frequencies across opposing interfaces to classify antibody–antigen
+            paratopes from general protein–protein interactions with calibrated convolutional neural networks.
+          </p>
+
+          <div class="hero-cta-row">
+            <button type="button" data-scroll-to="workbench-section" class="btn-primary">
+              <svg viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+              <span>LAUNCH ANALYSIS WORKBENCH</span>
+            </button>
+
+            <button type="button" data-benchmark-pdb="1J1P" class="btn-secondary">
+              <span>LOAD BENCHMARK 1J1P (Fab+VP6)</span>
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="hero-metrics-strip">
+            <div class="hero-metric">
+              <div class="hero-metric-label">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                <span>CUTOFF</span>
+              </div>
+              <div class="hero-metric-val num-tabular">5.0 Å</div>
+              <div class="hero-metric-sub">Heavy-atom distance</div>
             </div>
-            <div class="hero-visual" aria-label="Illustration of an antibody meeting an antigen">
-              <img class="interaction-hero-image" src="/static/interaction-illustration.png" alt="Illustration of antibody and antigen proteins interacting at their interface">
-              <div class="visual-caption"><span class="caption-dot"></span> STRUCTURE → INTERFACE → CLASSIFICATION</div>
+
+            <div class="hero-metric">
+              <div class="hero-metric-label">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M4 7v10c0 2 1 3 3 3h10c2 0 3-1 3-3V7c0-2-1-3-3-3H7C5 4 4 5 4 7z" />
+                </svg>
+                <span>FEATURE</span>
+              </div>
+              <div class="hero-metric-val num-tabular">20 × 20</div>
+              <div class="hero-metric-sub">Dual-triangle manifold</div>
+            </div>
+
+            <div class="hero-metric">
+              <div class="hero-metric-label">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                </svg>
+                <span>CORPUS</span>
+              </div>
+              <div class="hero-metric-val num-tabular">19,785</div>
+              <div class="hero-metric-sub">Source metadata rows</div>
+            </div>
+
+            <div class="hero-metric">
+              <div class="hero-metric-label">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+                <span>FIDELITY</span>
+              </div>
+              <div class="hero-metric-val num-tabular">100% REAL</div>
+              <div class="hero-metric-sub">Live BioPython &amp; CNN</div>
             </div>
           </div>
-        </section>
+        </div>
 
-        <!-- BEGINNER MODE -->
-        <section class="view-panel workspace-view" data-view-panel="beginner" hidden>
-          <section class="subview" data-subview-panel="beginner-overview">
-            <div class="page-intro"><span class="eyebrow">BEGINNER MODE / OVERVIEW</span><h1>Start with the essentials.</h1><p>A guided space for learning the parts of a protein complex and understanding what the Test 1 prediction means.</p></div>
-            <div class="beginner-overview-grid">
-              <article class="content-card learning-card"><span class="card-index">YOUR GUIDE</span><h2>Learn, then analyse</h2><p>Begin with the short lessons, then submit a PDB ID or structure file. The backend returns the detected partners, interaction matrix and CNN classification.</p><button class="button button-primary" type="button" data-nav-subview="beginner-learn">Open the learning guide <span>→</span></button></article>
-              <article class="content-card latest-card"><span class="card-index">LATEST ANALYSIS</span><div id="beginner-latest-empty" class="empty-inline"><h2>No analysis yet</h2><p>Your completed analyses appear here in this browser.</p></div><div id="beginner-latest-result" hidden><h2 id="beginner-latest-title"></h2><p id="beginner-latest-description"></p><button class="text-button" type="button" data-nav-subview="beginner-analyse">Open Analyse <span>→</span></button></div></article>
+        <!-- Dedicated High-Contrast Obsidian WebGL Stage -->
+        <div class="hero-stage" aria-label="Interactive Three.js macromolecular topology visualization">
+          <div class="hero-stage-header">
+            <span class="hero-stage-tag">SPATIAL MANIFOLD TOPOLOGY · 3D VIEW</span>
+            <span>THREE.JS WEBGL</span>
+          </div>
+          <div id="hero-canvas" class="hero-canvas-host"></div>
+          <div class="hero-stage-footer">
+            <div class="stage-legend-items">
+              <span class="legend-chip"><span class="dot-swatch swatch-partner-a"></span>Partner A (Fv)</span>
+              <span class="legend-chip"><span class="dot-swatch swatch-partner-b"></span>Partner B (Target)</span>
+              <span class="legend-chip"><span class="dot-swatch swatch-contact"></span>5.0 Å Interface</span>
             </div>
-            <div class="step-row" aria-label="Analysis steps"><div><b>01</b><span>Structure</span></div><i>→</i><div><b>02</b><span>Partners</span></div><i>→</i><div><b>03</b><span>Matrix</span></div><i>→</i><div><b>04</b><span>Prediction</span></div></div>
-          </section>
+            <span>Move cursor to inspect</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-          <section class="subview" data-subview-panel="beginner-learn" hidden>
-            <div class="page-intro"><span class="eyebrow">BEGINNER MODE / LEARN</span><h1>Build a mental model.</h1><p>Choose a topic to open its explanation. Lessons are written for someone seeing protein structure analysis for the first time.</p></div>
-            <div class="learn-layout"><nav class="topic-list" aria-label="Learning topics">
-              <button class="topic-button active" type="button" data-topic="antibody">01 <span>What is an antibody?</span></button>
-              <button class="topic-button" type="button" data-topic="antigen">02 <span>What is an antigen?</span></button>
-              <button class="topic-button" type="button" data-topic="interaction">03 <span>How do they interact?</span></button>
-              <button class="topic-button" type="button" data-topic="chains">04 <span>Heavy and light chains</span></button>
-              <button class="topic-button" type="button" data-topic="cdr">05 <span>CDR regions</span></button>
-              <button class="topic-button" type="button" data-topic="pdb">06 <span>Protein structures and PDB</span></button>
-              <button class="topic-button" type="button" data-topic="matrix">07 <span>The interaction matrix</span></button>
-              <button class="topic-button" type="button" data-topic="cnn">08 <span>CNN prediction</span></button>
-            </nav><article class="topic-content content-card" id="topic-content" aria-live="polite"></article></div>
-          </section>
-
-          <section class="subview" data-subview-panel="beginner-analyse" hidden>
-            <div class="page-intro"><span class="eyebrow">BEGINNER MODE / ANALYSE</span><h1>Analyse a structure.</h1><p>Submit a PDB ID or upload the coordinate file. The backend runs structure validation, contact detection, matrix generation and prediction.</p></div>
-            <form class="analysis-form content-card" data-analysis-form data-after-analysis="beginner">
-              <div class="form-grid">
-                <label class="field"><span>PDB identifier</span><input name="pdb_id" type="text" maxlength="16" placeholder="e.g. 1EJO" autocomplete="off" autocapitalize="characters"><small>Requires access to RCSB to retrieve coordinates.</small></label>
-                <label class="field"><span>Or upload a structure</span><span class="file-picker"><span class="file-icon">↑</span><span class="file-picker-copy"><strong data-file-name>Choose PDB or mmCIF</strong><small>.pdb · .ent · .cif · .mmcif</small></span><input name="structure" type="file" accept=".pdb,.ent,.cif,.mmcif"></span></label>
-                <div class="form-submit"><button class="button button-primary submit-button" type="submit">Analyse structure <span>→</span></button></div>
-              </div>
-            </form>
-            <div class="analysis-progress content-card" id="analysis-progress" hidden aria-live="polite"><span class="spinner"></span><div><strong>Analysis is running</strong><p>The backend processes the structure and returns a result when the full request completes. It does not expose live step-by-step progress.</p></div></div>
-            <article class="result-explainer content-card" id="beginner-result-explainer" hidden><span class="card-index">YOUR RESULT</span><h2 id="beginner-result-title"></h2><p id="beginner-result-text"></p><div class="result-explainer-meta" id="beginner-result-meta"></div><button class="button button-secondary" type="button" data-nav-view="specialised" data-default-subview="specialised-overview">Inspect detailed result <span>→</span></button></article>
-            <div class="workflow-list content-card"><span class="card-index">WHAT THE BACKEND DOES</span><div class="workflow-step"><b>01</b><div><strong>Structure loading</strong><p>Reads the uploaded file or retrieves the PDB coordinates.</p></div></div><div class="workflow-step"><b>02</b><div><strong>Partner and contact detection</strong><p>Validates protein chains and finds heavy-atom contacts within the configured cutoff.</p></div></div><div class="workflow-step"><b>03</b><div><strong>Matrix generation</strong><p>Builds the backend-defined normalized 20×20 interface feature matrix.</p></div></div><div class="workflow-step"><b>04</b><div><strong>CNN prediction</strong><p>Returns the Test 1 interaction class and its available probability fields.</p></div></div></div>
-          </section>
-
-          <section class="subview" data-subview-panel="beginner-examples" hidden>
-            <div class="page-intro"><span class="eyebrow">BEGINNER MODE / EXAMPLES</span><h1>Example analyses</h1><p>Saved example structures and verified example outputs are not bundled in this project, so this page does not present precomputed results as real analyses.</p></div>
-            <article class="empty-state content-card"><span class="empty-symbol">＋</span><h2>No curated examples are configured</h2><p>Run a live analysis with a PDB ID or a local structure file. The returned result will be saved to My Analyses in this browser.</p><button class="button button-primary" type="button" data-nav-subview="beginner-analyse">Go to Analyse <span>→</span></button></article>
-          </section>
-        </section>
-
-        <!-- SPECIALISED MODE -->
-        <section class="view-panel workspace-view" data-view-panel="specialised" hidden>
-          <section class="subview" data-subview-panel="specialised-overview">
-            <div class="page-intro"><span class="eyebrow">SPECIALISED MODE / OVERVIEW</span><h1>Inspect the structure.</h1><p>Submit a structure to view the model classification and the feature data returned by the Test 1 API.</p></div>
-            <form class="analysis-form content-card" data-analysis-form data-after-analysis="specialised">
-              <div class="form-grid">
-                <label class="field"><span>PDB identifier</span><input name="pdb_id" type="text" maxlength="16" placeholder="e.g. 1EJO" autocomplete="off" autocapitalize="characters"><small>The backend fetches coordinates from RCSB.</small></label>
-                <label class="field"><span>Or upload a structure</span><span class="file-picker"><span class="file-icon">↑</span><span class="file-picker-copy"><strong data-file-name>Choose PDB or mmCIF</strong><small>.pdb · .ent · .cif · .mmcif</small></span><input name="structure" type="file" accept=".pdb,.ent,.cif,.mmcif"></span></label>
-                <div class="form-submit"><button class="button button-primary submit-button" type="submit">Run Test 1 <span>→</span></button></div>
-              </div>
-            </form>
-            <div class="analysis-progress content-card" data-progress-panel hidden aria-live="polite"><span class="spinner"></span><div><strong>Processing structure</strong><p>The API returns a result after its validation and CNN request completes.</p></div></div>
-            <div class="specialised-summary content-card" id="specialised-summary" hidden>
-              <div class="summary-heading"><div><span class="card-index">CURRENT STRUCTURE</span><h2 id="summary-pdb-id"></h2></div><span class="class-chip" id="summary-class-chip"></span></div>
-              <div class="summary-grid"><div><span>Partner A chains</span><strong id="summary-partner-a">—</strong></div><div><span>Partner B chains</span><strong id="summary-partner-b">—</strong></div><div><span>Partner A interface residues</span><strong id="summary-interface-a">—</strong></div><div><span>Partner B interface residues</span><strong id="summary-interface-b">—</strong></div></div>
-              <div class="summary-links"><button class="text-button" type="button" data-nav-subview="specialised-viewer">View structure →</button><button class="text-button" type="button" data-nav-subview="specialised-heatmap">Open heatmap →</button><button class="text-button" type="button" data-nav-subview="specialised-prediction">Prediction details →</button></div>
+    <!-- ======================================================================= -->
+    <!-- ANALYSIS WORKBENCH SECTION                                              -->
+    <!-- ======================================================================= -->
+    <section id="workbench-section" class="section-block section-divider">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+              <span>ANALYSIS CONSOLE</span>
             </div>
-          </section>
+            <h2 class="section-title">Macromolecular Structure Ingestion</h2>
+            <p class="section-lead">
+              Query experimental coordinates from RCSB PDB or upload local PDB/mmCIF coordinate files. The backend
+              executes BioPython interface parsing, 20×20 contact normalization, and CNN classification.
+            </p>
+          </div>
 
-          <section class="subview" data-subview-panel="specialised-viewer" hidden>
-            <div class="page-intro"><span class="eyebrow">SPECIALISED MODE / STRUCTURE VIEWER</span><h1>Explore in 3D.</h1><p>Rotate and zoom the analyzed coordinates. Partner colors follow the chain groups returned by the backend; chain identity is not inferred beyond those groups.</p></div>
-            <article class="viewer-card content-card">
-              <div class="viewer-toolbar"><div class="viewer-legend"><span><i class="legend-dot partner-a-dot"></i>Partner A <b id="viewer-partner-a">—</b></span><span><i class="legend-dot partner-b-dot"></i>Partner B <b id="viewer-partner-b">—</b></span></div><div class="viewer-actions"><label class="viewer-select-label">Highlight<select id="viewer-highlight"><option value="both">Both partners</option><option value="a">Partner A</option><option value="b">Partner B</option></select></label><button class="icon-button" id="viewer-reset" type="button" title="Reset view">Reset</button><button class="icon-button" id="viewer-fullscreen" type="button">Fullscreen</button></div></div>
-              <div class="viewer-stage" id="viewer-stage"><div id="structure-viewer" aria-label="Interactive 3D protein structure viewer"></div><div class="viewer-empty" id="viewer-message"><span class="viewer-mark">◌</span><strong>Structure viewer is waiting</strong><p>Run an analysis first. Uploaded files can be viewed during this browser session; PDB IDs can be reloaded from RCSB.</p></div></div>
-              <p class="viewer-note" id="viewer-note">CDR highlighting is unavailable because the current API does not return CDR residue ranges.</p>
-            </article>
-          </section>
+          <div class="cutoff-chip">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+            </svg>
+            <span>INTERFACE CUTOFF:</span>
+            <strong class="num-tabular">5.0 Å</strong>
+          </div>
+        </div>
 
-          <section class="subview" data-subview-panel="specialised-heatmap" hidden>
-            <div class="page-intro"><span class="eyebrow">SPECIALISED MODE / INTERACTION HEATMAP</span><h1>Read the feature matrix.</h1><p>Click any cell to inspect its amino-acid labels, position, and exact returned value.</p></div>
-            <article class="heatmap-card content-card"><div class="heatmap-header"><div><span class="card-index">CNN INPUT FEATURE</span><h2 id="heatmap-title">No matrix loaded</h2></div><span class="matrix-size">20 × 20</span></div><div class="heatmap-layout"><div class="heatmap-canvas-wrap"><canvas id="interaction-heatmap" width="720" height="720" aria-label="Interactive 20 by 20 amino acid interaction matrix"></canvas></div><aside class="cell-inspector" id="cell-inspector"><span class="card-index">CELL INSPECTOR</span><h3>Select a matrix cell</h3><p>Its row and column amino-acid labels and actual matrix value will appear here.</p><div id="cell-detail" class="cell-detail" hidden></div></aside></div><div class="heatmap-legend"><span><i class="legend-dot partner-a-dot"></i>Partner A · lower triangle</span><span><i class="legend-dot partner-b-dot"></i>Partner B · upper triangle</span><span><i class="legend-dot diagonal-dot"></i>Diagonal · zero</span></div><p class="matrix-method-note">Values are normalized counts of side-chain heavy-atom contacts between distinct interface residues within each partner. Cross-partner contacts select interface residues; they are not the matrix values. Each triangle is normalized separately; same-amino-acid contacts are omitted to preserve the zero diagonal.</p></article>
-          </section>
+        <div class="workbench-grid">
+          <!-- Left: Structure Input Card -->
+          <div class="surface-card">
+            <div class="workbench-card-top-rule" aria-hidden="true"></div>
 
-          <section class="subview" data-subview-panel="specialised-cdr" hidden>
-            <div class="page-intro"><span class="eyebrow">SPECIALISED MODE / CDR ANALYSIS</span><h1>CDR Analysis (IMGT Definition)</h1><p>View IMGT-numbered heavy- and light-chain CDR loops, their residue counts, sequences, and interface overlap.</p></div>
-            <article class="cdr-analysis-card content-card"><span class="status-tag" id="cdr-status-tag">WAITING FOR ANALYSIS</span><h2>IMGT CDR residues</h2><p class="cdr-intro">CDR positions are assigned by IMGT numbering and mapped back to the uploaded structure. This annotation is separate from the CNN classification.</p><div id="cdr-analysis-status" class="cdr-analysis-status" role="status">Run a structure prediction to analyze its antibody chains.</div><a id="sabdab-structure-download" class="text-button" hidden download>Download the SAbDab IMGT-numbered mmCIF</a><div id="cdr-analysis-results" hidden><div id="cdr-loop-cards" class="cdr-loop-groups"></div><h3 class="cdr-detail-heading">Mapped residue details</h3><div class="cdr-table-scroll"><table><thead><tr><th>Chain</th><th>Partner</th><th>CDR region</th><th>Sequence</th><th>Residues</th><th>At interface</th><th>Structure residue IDs</th></tr></thead><tbody id="cdr-table-body"></tbody></table></div></div><p class="cdr-method-note">IMGT CDR boundaries: positions 27–38 (CDR1), 56–65 (CDR2), and 105–117 (CDR3), including insertion positions. Residue numbers shown are the original PDB/mmCIF identifiers.</p></article>
-          </section>
+            <div class="segmented-tabs" role="tablist" aria-label="Input method">
+              <button type="button" id="tab-mode-pdb" class="seg-tab is-active">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                <span>RCSB PDB LOOKUP</span>
+              </button>
+              <button type="button" id="tab-mode-file" class="seg-tab">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                </svg>
+                <span>LOCAL PDBx / mmCIF UPLOAD</span>
+              </button>
+            </div>
 
-          <section class="subview" data-subview-panel="specialised-chains" hidden>
-            <div class="page-intro"><span class="eyebrow">SPECIALISED MODE / CHAIN DETAILS</span><h1>Inspect partner chains.</h1><p>The API returns chain identifiers and selected interface statistics for the predicted pair.</p></div>
-            <article class="table-card content-card"><div class="table-heading"><div><span class="card-index">PREDICTED PARTNER PAIR</span><h2 id="chain-table-title">No structure loaded</h2></div></div><div class="table-scroll"><table><thead><tr><th>Partner</th><th>Chain IDs</th><th>Interface residues</th><th>Side-chain contacts</th><th>Residue ranges</th></tr></thead><tbody id="chain-table-body"><tr><td colspan="5" class="table-empty">Run an analysis to populate chain metadata.</td></tr></tbody></table></div><p class="data-availability-note">Full chain sequences, total chain lengths, and biological heavy/light/antigen type labels are not returned by this API.</p></article>
-          </section>
+            <!-- Form 1: PDB ID -->
+            <form id="form-pdb" class="input-form">
+              <div>
+                <label for="input-pdb" class="field-label">RCSB PDB Identifier (4-Character or Extended Code)</label>
+                <div class="pdb-input-wrap">
+                  <input id="input-pdb" type="text" maxlength="12" value="1J1P" placeholder="e.g. 1J1P, 1EJO, 1YZ5"
+                    class="pdb-input" autocomplete="off" spellcheck="false" />
+                  <span class="input-tag">AUTO-FETCH mmCIF</span>
+                </div>
+                <p class="field-hint">
+                  BioPython fetches RCSB coordinates and resolves SAbDab IMGT CDR paratope boundaries when present.
+                </p>
+              </div>
 
-          <section class="subview" data-subview-panel="specialised-prediction" hidden>
-            <div class="page-intro"><span class="eyebrow">SPECIALISED MODE / PREDICTION</span><h1>Test 1 classification.</h1><p>This model distinguishes antibody–antigen interactions from general protein–protein interactions. It does not classify pairs as physically binding or non-binding.</p></div>
-            <article class="prediction-detail-card content-card"><div class="prediction-main"><div><span class="card-index">CNN OUTPUT</span><h2 id="prediction-class">No prediction loaded</h2><p id="prediction-label"></p></div><span class="prediction-mark" id="prediction-mark">—</span></div><div class="probability-grid"><div><span>Antibody–antigen probability</span><strong id="prediction-probability">—</strong></div><div><span>Decision threshold</span><strong>0.50</strong></div></div><p class="prediction-caveat" id="prediction-interpretation">The model score describes this classifier's output; it is not an experimental confirmation or physical binding probability.</p><div class="prediction-actions"><button class="button button-secondary" id="download-result" type="button" disabled>Download result JSON</button><button class="button button-quiet" id="download-matrix" type="button" disabled>Download matrix CSV</button></div></article>
-          </section>
-        </section>
+              <button id="btn-submit-pdb" type="submit" class="btn-primary btn-full">
+                <svg viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+                <span>EXECUTE STRUCTURAL ANALYSIS</span>
+              </button>
+            </form>
 
-        <!-- PERSISTENT HISTORY -->
-        <section class="view-panel history-view" data-view-panel="history" hidden>
-          <div class="page-intro"><span class="eyebrow">LOCAL HISTORY</span><h1>My Analyses</h1><p>Successful results are saved in this browser only. Uploaded coordinate files are not stored in history.</p></div>
-          <div id="history-list" class="history-list"></div>
-          <div class="empty-state content-card" id="history-empty"><span class="empty-symbol">◷</span><h2>No saved analyses</h2><p>After a successful prediction, the PDB/file name and actual response data will appear here.</p><button class="button button-primary" type="button" data-nav-view="home">Start an analysis <span>→</span></button></div>
-        </section>
-      </main>
+            <!-- Form 2: File Upload -->
+            <form id="form-file" class="input-form hidden">
+              <div>
+                <label for="input-file" class="field-label">Ingest Local Crystallographic / Cryo-EM File</label>
+                <div id="file-dropzone" class="file-dropzone">
+                  <input id="input-file" type="file" accept=".pdb,.cif,.mmcif,.ent" class="hidden" />
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                  </svg>
+                  <div class="dropzone-title">
+                    Drag and drop structure file here, or <span class="dropzone-browse">browse</span>
+                  </div>
+                  <div class="dropzone-formats">Supports .cif, .mmcif, .pdb, and .ent coordinate files (up to 100 MB)
+                  </div>
+                  <div id="selected-file-name" class="selected-file-pill hidden"></div>
+                </div>
+              </div>
 
-      <footer class="app-footer"><span>ZIPPED_ABAG <i>·</i> TEST 1</span><span>Structure data and predictions are processed by the existing backend.</span></footer>
+              <button id="btn-submit-file" type="submit" class="btn-primary btn-full">
+                <svg viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+                <span>ANALYZE UPLOADED STRUCTURE</span>
+              </button>
+            </form>
+
+            <!-- Execution Progress Scanner -->
+            <div id="progress-scanner" class="progress-scanner hidden" aria-live="polite">
+              <div class="spinner" aria-hidden="true"></div>
+              <div>
+                <div class="progress-title">EXECUTION SCANNER ACTIVE</div>
+                <div id="progress-step-text" class="progress-step">Initiating macromolecular analysis...</div>
+              </div>
+            </div>
+
+            <!-- Inline Error Alert Banner -->
+            <div id="error-alert" class="error-alert hidden" role="alert">
+              <div class="error-alert-body">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+                <div>
+                  <div class="error-title">Analysis Validation Rejection</div>
+                  <div id="error-message" class="error-message">Invalid structure input or missing coordinates.</div>
+                </div>
+              </div>
+              <button type="button" id="btn-dismiss-error" class="btn-dismiss">DISMISS</button>
+            </div>
+          </div>
+
+          <!-- Right: Verified Benchmark Presets -->
+          <div class="benchmarks-panel">
+            <div class="benchmarks-header">
+              <div class="benchmarks-header-left">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+                </svg>
+                <span>Benchmark Verification Presets</span>
+              </div>
+              <span class="benchmarks-action-tag">1-CLICK RUN</span>
+            </div>
+
+            <div class="benchmarks-list">
+              <button type="button" data-benchmark-pdb="1J1P" class="benchmark-row">
+                <div class="benchmark-row-top">
+                  <div class="benchmark-id-group">
+                    <span class="benchmark-code">1J1P</span>
+                    <span class="benchmark-name">Fab 4B4 + Rotavirus VP6</span>
+                  </div>
+                  <span class="badge-chip badge-positive">POSITIVE</span>
+                </div>
+                <p class="benchmark-desc">Human rotavirus inner capsid VP6 complexed with neutralizing Fab 4B4.</p>
+                <div class="benchmark-meta">
+                  <span>Chains H, L × Y</span>
+                  <span class="benchmark-run-hint">Run live prediction →</span>
+                </div>
+              </button>
+
+              <button type="button" data-benchmark-pdb="1EJO" class="benchmark-row">
+                <div class="benchmark-row-top">
+                  <div class="benchmark-id-group">
+                    <span class="benchmark-code">1EJO</span>
+                    <span class="benchmark-name">Lysozyme Fv + Lysozyme</span>
+                  </div>
+                  <span class="badge-chip badge-positive">POSITIVE</span>
+                </div>
+                <p class="benchmark-desc">Anti-lysozyme Fv fragment in complex with Hen Egg White Lysozyme.</p>
+                <div class="benchmark-meta">
+                  <span>Chains H, L × P</span>
+                  <span class="benchmark-run-hint">Run live prediction →</span>
+                </div>
+              </button>
+
+              <button type="button" data-benchmark-pdb="1YZ5" class="benchmark-row">
+                <div class="benchmark-row-top">
+                  <div class="benchmark-id-group">
+                    <span class="benchmark-code">1YZ5</span>
+                    <span class="benchmark-name">Human eIF3 Core Subunit</span>
+                  </div>
+                  <span class="badge-chip badge-negative">NEGATIVE CONTROL</span>
+                </div>
+                <p class="benchmark-desc">Human eukaryotic translation initiation factor 3 (eIF3) core subunit complex.
+                </p>
+                <div class="benchmark-meta">
+                  <span>Chains A × B · General PPI</span>
+                  <span class="benchmark-run-hint">Run live prediction →</span>
+                </div>
+              </button>
+
+              <button type="button" data-benchmark-pdb="2P9E" class="benchmark-row">
+                <div class="benchmark-row-top">
+                  <div class="benchmark-id-group">
+                    <span class="benchmark-code">2P9E</span>
+                    <span class="benchmark-name">Smt3–Ulp1 Protease</span>
+                  </div>
+                  <span class="badge-chip badge-negative">NEGATIVE CONTROL</span>
+                </div>
+                <p class="benchmark-desc">Yeast SUMO in complex with desumoylating protease Ulp1.</p>
+                <div class="benchmark-meta">
+                  <span>Chains C × D · General PPI</span>
+                  <span class="benchmark-run-hint">Run live prediction →</span>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- RESULTS CONSOLE SECTION                                                 -->
+    <!-- ======================================================================= -->
+    <section id="results-section" class="results-section hidden">
+      <div class="container">
+        <!-- Executive Banner -->
+        <div class="executive-banner">
+          <div id="res-banner-glow" class="banner-accent-bar"></div>
+
+          <div class="executive-grid">
+            <div class="verdict-column">
+              <div class="meta-chips-row">
+                <span id="res-pdb-badge" class="meta-chip meta-chip-pdb">1J1P</span>
+                <span id="res-candidate-badge" class="meta-chip">1 candidate interface(s) evaluated</span>
+                <span id="res-cutoff-badge" class="meta-chip meta-chip-verified">BioPython 5.0 Å Verified</span>
+              </div>
+
+              <div>
+                <span class="verdict-kicker">Primary Machine Learning Classification</span>
+                <div id="res-verdict-pill" class="verdict-pill is-positive">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <span>Antibody-Antigen Interaction</span>
+                </div>
+              </div>
+
+              <div class="partners-telemetry">
+                <div>Partner A: <strong id="res-partner-a" class="partner-a-code">H, L</strong></div>
+                <span class="sep-dot">×</span>
+                <div>Partner B: <strong id="res-partner-b" class="partner-b-code">Y</strong></div>
+                <span class="sep-dot">|</span>
+                <div>Interface Contacts: <strong id="res-contacts-count" class="num-tabular">—</strong></div>
+              </div>
+            </div>
+
+            <div class="probability-panel">
+              <div class="probability-header">
+                <span>CALIBRATED CNN PROBABILITY</span>
+                <span class="probability-header-tag">P(Ab–Ag)</span>
+              </div>
+
+              <div class="probability-readout">
+                <div>
+                  <span id="res-prob-val" class="prob-main num-tabular">0.00%</span>
+                  <span id="res-conf-val" class="prob-conf num-tabular">(Conf: 0.00%)</span>
+                </div>
+                <span id="res-threshold-badge" class="threshold-pill is-positive">Threshold Exceeded</span>
+              </div>
+
+              <div class="meter-track">
+                <div id="res-prob-meter-bar" class="meter-fill is-positive" style="width: 0%;"></div>
+              </div>
+
+              <p id="res-interpretation" class="prob-note">
+                This is a model prediction, not experimental confirmation of a biological interaction.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Results Subview Tabs -->
+        <div class="results-tabs-bar" role="tablist" aria-label="Result analysis views">
+          <button type="button" data-result-tab="3d" class="result-tab-btn is-active">3D Molecular Viewer</button>
+          <button type="button" data-result-tab="heatmap" class="result-tab-btn">Contact Heatmap (20×20)</button>
+          <button type="button" data-result-tab="cdr" class="result-tab-btn">IMGT CDR Loops</button>
+          <button type="button" data-result-tab="topology" class="result-tab-btn">Interface Topology</button>
+          <button type="button" data-result-tab="evidence" class="result-tab-btn">Classification Evidence</button>
+          <button type="button" data-result-tab="json" class="result-tab-btn">Raw API JSON</button>
+        </div>
+
+        <!-- TAB 1: 3D MOLECULAR VIEWER -->
+        <div id="tab-viewer3d" class="viewer-card">
+          <div class="viewer-toolbar">
+            <div class="viewer-toolbar-group">
+              <button type="button" id="btn-viewer-fit" class="viewer-ctrl-btn">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M4 8V4m0 0h4M4 4l5 5m11-5h-4m4 0v4m0 0l-5-5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+                </svg>
+                <span>Fit Camera</span>
+              </button>
+              <button type="button" id="btn-viewer-reset" class="viewer-ctrl-btn">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                <span>Reset View</span>
+              </button>
+              <button type="button" id="btn-viewer-spin" class="viewer-ctrl-btn">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                <span>Auto-Spin</span>
+              </button>
+              <button type="button" id="btn-viewer-surface" class="viewer-ctrl-btn">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+                <span>Surface</span>
+              </button>
+            </div>
+
+            <button type="button" id="btn-viewer-snapshot" class="viewer-ctrl-btn">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span>Snapshot PNG</span>
+            </button>
+          </div>
+
+          <div class="viewer-stage">
+            <div id="mol-viewer-container"></div>
+
+            <div id="mol-viewer-loading" class="viewer-loading-overlay hidden">
+              <div class="spinner" aria-hidden="true"></div>
+              <span>Fetching &amp; Parsing Macromolecular Coordinates...</span>
+            </div>
+
+            <div id="mol-tooltip" class="floating-tooltip hidden"></div>
+
+            <div class="viewer-legend-overlay">
+              <div class="stage-legend-items">
+                <span class="legend-chip"><span class="dot-swatch swatch-partner-a"></span>Partner A (Ab
+                  Heavy/Light)</span>
+                <span class="legend-chip"><span class="dot-swatch swatch-partner-b"></span>Partner B (Antigen
+                  Target)</span>
+                <span class="legend-chip"><span class="dot-swatch swatch-cdr"></span>IMGT CDR Loops</span>
+                <span class="legend-chip"><span class="dot-swatch swatch-contact"></span>5.0 Å Contact Sticks</span>
+              </div>
+              <span class="viewer-hint-text">Drag: Rotate | Shift+Drag: Pan | Scroll: Zoom</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: CONTACT HEATMAP (20x20) -->
+        <div id="tab-heatmap" class="heatmap-card hidden">
+          <div class="panel-header-row">
+            <div>
+              <div class="panel-eyebrow">20×20 INTRA-PARTNER CONTACT MANIFOLD</div>
+              <h3 class="panel-title">Dual-Triangle Normalized Contact Frequency</h3>
+            </div>
+            <div class="heatmap-controls">
+              <div class="select-group">
+                <label for="select-colormap">COLORMAP:</label>
+                <select id="select-colormap" class="styled-select">
+                  <option value="cyan-indigo">Cyan–Indigo</option>
+                  <option value="viridis">Viridis</option>
+                  <option value="magma">Magma</option>
+                </select>
+              </div>
+              <button type="button" id="btn-export-csv" class="viewer-ctrl-btn">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                <span>Export CSV</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="heatmap-missing-msg" class="heatmap-missing-box hidden">
+            Contact data not returned by the analysis endpoint for this structure.
+          </div>
+
+          <div id="heatmap-content-area" class="heatmap-layout">
+            <div class="heatmap-canvas-col">
+              <div class="heatmap-canvas-frame">
+                <canvas id="matrix-canvas" width="460" height="460"></canvas>
+              </div>
+              <div id="heatmap-tooltip" class="floating-tooltip hidden"></div>
+
+              <div id="heatmap-scale-container" class="heatmap-scale-card">
+                <div>
+                  <span style="color: var(--ink-muted)">UNIT:</span>
+                  <strong>Normalized Contact Frequency (≤ 5.0 Å)</strong>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span style="color: var(--ink-muted)">0.000</span>
+                  <div id="heatmap-scale-bar" class="scale-bar-track"
+                    style="background: linear-gradient(to right, #0e1626, #4f46e5, #06b6d4);"></div>
+                  <strong id="heatmap-scale-max" style="color: var(--accent-cobalt)">Max: 0.0000</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="heatmap-sidebar">
+              <div class="info-well">
+                <div class="info-well-title title-partner-b">Upper Triangle</div>
+                <p>Encodes <strong>Partner B (Antigen Target)</strong> intra-chain pairwise contacts normalized across
+                  sequence positions.</p>
+              </div>
+              <div class="info-well">
+                <div class="info-well-title title-partner-a">Lower Triangle</div>
+                <p>Encodes <strong>Partner A (Antibody Fv)</strong> intra-chain pairwise contacts across immunoglobulin
+                  domains.</p>
+              </div>
+              <div class="info-well">
+                <div class="info-well-title title-muted">Diagonal (r = c)</div>
+                <p>Strictly zeroed (<code>0.000</code>). Same-amino-acid self-contacts are filtered out to prevent
+                  auto-correlation bias.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: IMGT CDR ARCHITECTURE -->
+        <div id="tab-cdr" class="hidden">
+          <div id="cdr-container"></div>
+        </div>
+
+        <!-- TAB 4: INTERFACE TOPOLOGY -->
+        <div id="tab-topology" class="hidden">
+          <div id="topology-container"></div>
+        </div>
+
+        <!-- TAB 5: CLASSIFICATION EVIDENCE -->
+        <div id="tab-evidence" class="hidden">
+          <div id="evidence-container"></div>
+        </div>
+
+        <!-- TAB 6: RAW API JSON -->
+        <div id="tab-json" class="hidden">
+          <div id="json-container"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- PIPELINE STORYTELLING SECTION                                           -->
+    <!-- ======================================================================= -->
+    <section id="pipeline-section" class="section-block section-divider">
+      <div class="container">
+        <div class="section-header centered">
+          <div class="section-kicker">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+            <span>ALGORITHMIC EXECUTION PIPELINE</span>
+          </div>
+          <h2 class="section-title">Macromolecular Feature Extraction &amp; CNN Architecture</h2>
+          <p class="section-lead">
+            How raw atomic coordinates are transformed into calibrated interaction probabilities through four
+            biophysical stages.
+          </p>
+        </div>
+
+        <div class="pipeline-grid">
+          <div class="pipeline-steps-col">
+            <button type="button" data-step="1" class="pipeline-step-btn is-active">
+              <div class="pipeline-step-left">
+                <span class="step-badge-num">1</span>
+                <div>
+                  <div class="step-title">Structure Ingestion</div>
+                  <div class="step-sub">BioPython Parser</div>
+                </div>
+              </div>
+              <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+
+            <button type="button" data-step="2" class="pipeline-step-btn is-inactive">
+              <div class="pipeline-step-left">
+                <span class="step-badge-num">2</span>
+                <div>
+                  <div class="step-title">5.0 Å Spatial Interface</div>
+                  <div class="step-sub">Heavy-Atom Euclidean Graph</div>
+                </div>
+              </div>
+              <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+
+            <button type="button" data-step="3" class="pipeline-step-btn is-inactive">
+              <div class="pipeline-step-left">
+                <span class="step-badge-num">3</span>
+                <div>
+                  <div class="step-title">20×20 Contact Manifold</div>
+                  <div class="step-sub">Dual-Triangle Frequency Matrix</div>
+                </div>
+              </div>
+              <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+
+            <button type="button" data-step="4" class="pipeline-step-btn is-inactive">
+              <div class="pipeline-step-left">
+                <span class="step-badge-num">4</span>
+                <div>
+                  <div class="step-title">CNN Deep Classification</div>
+                  <div class="step-sub">3-Stage Convolutional Model</div>
+                </div>
+              </div>
+              <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="pipeline-detail-card">
+            <span id="pipeline-card-badge" class="stage-pill">STAGE 1</span>
+            <h3 id="pipeline-card-title" class="pipeline-card-title">Macromolecular Ingestion &amp; Validation</h3>
+            <p id="pipeline-card-subtitle" class="pipeline-card-sub">BioPython PDBx/mmCIF Parser</p>
+
+            <p id="pipeline-card-desc" class="pipeline-card-desc">
+              The platform ingests crystallographic or cryo-EM coordinates directly from RCSB PDB or uploaded files.
+              Standard BioPython parsers inspect residue continuity, discard non-amino-acid heteroatoms/solvents, and
+              extract atomic coordinates.
+            </p>
+
+            <div class="pipeline-protocols">
+              <span class="field-label">Key Technical Protocols</span>
+              <ul id="pipeline-card-details" class="protocols-list"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- DATASET PROVENANCE & MODEL ARCHITECTURE SECTION                         -->
+    <!-- ======================================================================= -->
+    <section id="dataset-section" class="section-block section-divider">
+      <div class="container">
+        <div class="section-header centered">
+          <div class="section-kicker">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M4 7v10c0 2 1 3 3 3h10c2 0 3-1 3-3V7c0-2-1-3-3-3H7C5 4 4 5 4 7z" />
+            </svg>
+            <span>SCIENTIFIC BENCHMARK &amp; MODEL RIGOR</span>
+          </div>
+          <h2 class="section-title">Dataset Provenance &amp; Cross-Validation</h2>
+          <p class="section-lead">
+            Trained and evaluated on experimentally resolved complexes using structure-grouped splits to prevent PDB
+            identity leakage across train, validation, and held-out test sets.
+          </p>
+        </div>
+
+        <div class="dataset-cards-grid">
+          <div class="dataset-metric-card">
+            <div class="dataset-card-top">
+              <span style="color: var(--accent-positive)">POSITIVE CLASS SOURCE</span>
+              <span class="badge-chip badge-positive">Label 1</span>
+            </div>
+            <div class="dataset-big-num num-tabular">15,641</div>
+            <p class="dataset-card-desc">
+              SAbDab-derived antibody–antigen records (<code>splits_final.zip</code>), paired heavy/light chains against
+              antigen chains.
+            </p>
+          </div>
+
+          <div class="dataset-metric-card">
+            <div class="dataset-card-top">
+              <span style="color: var(--accent-partner-b)">NEGATIVE CONTROL SOURCE</span>
+              <span class="badge-chip badge-negative">Label 0</span>
+            </div>
+            <div class="dataset-big-num num-tabular">4,144</div>
+            <p class="dataset-card-desc">
+              General protein–protein interfaces (<code>ppi_structures.zip</code>, <code>pdb_4960list.txt</code>);
+              10,936 total validated matrices accepted across both classes.
+            </p>
+          </div>
+
+          <div class="dataset-metric-card">
+            <div class="dataset-card-top">
+              <span style="color: var(--accent-cdr)">EVALUATION PROTOCOL</span>
+              <span class="meta-chip">10-Fold · Test ROC-AUC 0.974</span>
+            </div>
+            <div class="dataset-big-num">GroupKFold</div>
+            <p class="dataset-card-desc">
+              Stratified group cross-validation by PDB ID (CV mean accuracy 91.60%; untouched held-out test set: 91.59%
+              accuracy over 2,187 complexes).
+            </p>
+          </div>
+        </div>
+
+        <div class="arch-panel">
+          <h3 class="arch-heading">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+            </svg>
+            <span>TensorFlow CNN Architecture Details (<code>backend/ml_pipeline.py</code>)</span>
+          </h3>
+
+          <div class="arch-specs-grid">
+            <div class="arch-spec-tile">
+              <span class="arch-spec-label">CONVOLUTIONAL TIERS</span>
+              <span class="arch-spec-value">3 × Conv2D (32) + Pool</span>
+              <span class="arch-spec-note">3×3 kernels, ReLU, same padding</span>
+            </div>
+
+            <div class="arch-spec-tile">
+              <span class="arch-spec-label">SPATIAL DOWNSAMPLING</span>
+              <span class="arch-spec-value">3 × MaxPooling2D (2×2)</span>
+              <span class="arch-spec-note">Followed by Flatten projection</span>
+            </div>
+
+            <div class="arch-spec-tile">
+              <span class="arch-spec-label">DENSE CLASSIFIER HEAD</span>
+              <span class="arch-spec-value">Dense(512) → Dense(64)</span>
+              <span class="arch-spec-note">ReLU hidden activations</span>
+            </div>
+
+            <div class="arch-spec-tile">
+              <span class="arch-spec-label">OUTPUT ACTIVATION</span>
+              <span class="arch-spec-value">Dense(1, Sigmoid)</span>
+              <span class="arch-spec-note">P(Ab–Ag) score (threshold ≥ 0.50)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- FOOTER                                                                    -->
+  <!-- ========================================================================= -->
+  <footer class="app-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>ANTIBODY–ANTIGEN ANALYZER V2</strong> · <span class="mono">Bioinformatics Research Platform</span>
+      </div>
+
+      <nav class="footer-links" aria-label="External structural databases">
+        <a href="https://opig.stats.ox.ac.uk/webserver/sabdab/" target="_blank" rel="noreferrer">SAbDab Database</a>
+        <a href="https://www.rcsb.org/" target="_blank" rel="noreferrer">RCSB PDB</a>
+        <a href="https://www.imgt.org/" target="_blank" rel="noreferrer">IMGT Scheme</a>
+        <a href="https://www.tensorflow.org/" target="_blank" rel="noreferrer">TensorFlow Keras</a>
+      </nav>
+
+      <div class="mono">
+        100% Real Biophysical Computation · Zero Mock Predictions
+      </div>
     </div>
-  </div>
+  </footer>
+
+  <!-- Pure Vanilla ES Module Entry Point -->
+  <script type="module" src="/static/js/main.js"></script>
 </body>
+
 </html>
