@@ -1,0 +1,42 @@
+{
+  "samples": 240,
+  "real_positive": 120,
+  "artificial_mismatched_negative": 120,
+  "input_shape": [
+    20,
+    20,
+    5
+  ],
+  "channels": [
+    "paper_normalized_internal_contact_frequency",
+    "mean_relative_sasa",
+    "buried_residue_fraction",
+    "normalized_minimum_contact_distance",
+    "normalized_local_contact_density"
+  ],
+  "dssp_channels_included": false,
+  "source_complexes": 120,
+  "pair_groups": 60,
+  "split_counts": {
+    "train": {
+      "total": 180,
+      "real": 90,
+      "mismatched": 90
+    },
+    "validation": {
+      "total": 28,
+      "real": 14,
+      "mismatched": 14
+    },
+    "test": {
+      "total": 32,
+      "real": 16,
+      "mismatched": 16
+    }
+  },
+  "group_split_strategy": "Each group contains two real complexes and two reciprocal mismatches; all source complexes in a group remain in one split and CV fold.",
+  "source_archive": "C:\\Users\\yadavalli charishma\\new_abag\\data\\raw\\splits_final.zip",
+  "dataset_path": "C:\\Users\\yadavalli charishma\\OneDrive\\Desktop\\ANTIBODY AND ANTIGEN\\Test3\\data\\processed\\test3\\test3_dataset.npz",
+  "manifest_path": "C:\\Users\\yadavalli charishma\\OneDrive\\Desktop\\ANTIBODY AND ANTIGEN\\Test3\\data\\processed\\test3\\test3_dataset_manifest.csv",
+  "checkpoint_path": "C:\\Users\\yadavalli charishma\\OneDrive\\Desktop\\ANTIBODY AND ANTIGEN\\Test3\\data\\processed\\test3\\test3_source_checkpoint.json"
+}

@@ -1,0 +1,5 @@
+rejected_source_instance,replacement_source_instance,pdb_id,official_sabdab_split,antibody_type,validation,original_rejection
+pdb_00007rg9_E1_E2,pdb_00006k65_H_L,pdb_00006k65,train,FV,passed_structure_checks,ValueError: No antibody CDR internal residue contacts; matrix cannot represent this partner.
+pdb_00008gcp_E1_E2,pdb_00002ybr_D_E,pdb_00002ybr,train,FV,passed_structure_checks,ValueError: No antibody CDR internal residue contacts; matrix cannot represent this partner.
+pdb_00008zd1_S1_S2,pdb_00005dhx_L2_L1,pdb_00005dhx,train,FV,passed_structure_checks,ValueError: No antibody CDR internal residue contacts; matrix cannot represent this partner.
+pdb_00009b6s_H_L,pdb_00008dz3_O_P,pdb_00008dz3,test,FV,passed_structure_checks,"KeyError: ""There is no item named 'splits_final/pdb_00009b6s_H_L.cif' in the archive"""

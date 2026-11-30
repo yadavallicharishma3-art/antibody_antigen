@@ -1,0 +1,398 @@
+{
+  "task": "real antibody-antigen pair vs artificial mismatched pair",
+  "architecture": "Three Conv2D(32, 3x3) + MaxPooling2D stages, Flatten, Dense(512), Dense(64), Dense(1 sigmoid); fresh initialization for every fold.",
+  "input_shape": [
+    20,
+    20,
+    5
+  ],
+  "feature_channels": [
+    "paper_normalized_internal_contact_frequency",
+    "mean_relative_sasa",
+    "buried_residue_fraction",
+    "normalized_minimum_contact_distance",
+    "normalized_local_contact_density"
+  ],
+  "cv_method": "10-fold StratifiedGroupKFold on training data; each group is a disjoint block of two source complexes and four examples.",
+  "cv_folds": 10,
+  "cv_fold_results": [
+    {
+      "accuracy": 0.8,
+      "precision": 0.8,
+      "recall": 0.8,
+      "f1_score": 0.8,
+      "roc_auc": 0.8300000000000001,
+      "confusion_matrix": [
+        [
+          8,
+          2
+        ],
+        [
+          2,
+          8
+        ]
+      ],
+      "sample_count": 20,
+      "fold": 1,
+      "train_samples": 160,
+      "validation_samples": 20,
+      "train_groups": 40,
+      "validation_groups": 5,
+      "epochs_ran": 46
+    },
+    {
+      "accuracy": 0.7,
+      "precision": 0.6666666666666666,
+      "recall": 0.8,
+      "f1_score": 0.7272727272727273,
+      "roc_auc": 0.83,
+      "confusion_matrix": [
+        [
+          6,
+          4
+        ],
+        [
+          2,
+          8
+        ]
+      ],
+      "sample_count": 20,
+      "fold": 2,
+      "train_samples": 160,
+      "validation_samples": 20,
+      "train_groups": 40,
+      "validation_groups": 5,
+      "epochs_ran": 49
+    },
+    {
+      "accuracy": 0.8,
+      "precision": 0.8,
+      "recall": 0.8,
+      "f1_score": 0.8,
+      "roc_auc": 0.8,
+      "confusion_matrix": [
+        [
+          8,
+          2
+        ],
+        [
+          2,
+          8
+        ]
+      ],
+      "sample_count": 20,
+      "fold": 3,
+      "train_samples": 160,
+      "validation_samples": 20,
+      "train_groups": 40,
+      "validation_groups": 5,
+      "epochs_ran": 39
+    },
+    {
+      "accuracy": 0.75,
+      "precision": 0.6923076923076923,
+      "recall": 0.9,
+      "f1_score": 0.782608695652174,
+      "roc_auc": 0.88,
+      "confusion_matrix": [
+        [
+          6,
+          4
+        ],
+        [
+          1,
+          9
+        ]
+      ],
+      "sample_count": 20,
+      "fold": 4,
+      "train_samples": 160,
+      "validation_samples": 20,
+      "train_groups": 40,
+      "validation_groups": 5,
+      "epochs_ran": 46
+    },
+    {
+      "accuracy": 0.75,
+      "precision": 0.75,
+      "recall": 0.75,
+      "f1_score": 0.75,
+      "roc_auc": 0.875,
+      "confusion_matrix": [
+        [
+          6,
+          2
+        ],
+        [
+          2,
+          6
+        ]
+      ],
+      "sample_count": 16,
+      "fold": 5,
+      "train_samples": 164,
+      "validation_samples": 16,
+      "train_groups": 41,
+      "validation_groups": 4,
+      "epochs_ran": 48
+    },
+    {
+      "accuracy": 0.8125,
+      "precision": 0.8571428571428571,
+      "recall": 0.75,
+      "f1_score": 0.8,
+      "roc_auc": 0.859375,
+      "confusion_matrix": [
+        [
+          7,
+          1
+        ],
+        [
+          2,
+          6
+        ]
+      ],
+      "sample_count": 16,
+      "fold": 6,
+      "train_samples": 164,
+      "validation_samples": 16,
+      "train_groups": 41,
+      "validation_groups": 4,
+      "epochs_ran": 42
+    },
+    {
+      "accuracy": 0.875,
+      "precision": 0.875,
+      "recall": 0.875,
+      "f1_score": 0.875,
+      "roc_auc": 0.9375,
+      "confusion_matrix": [
+        [
+          7,
+          1
+        ],
+        [
+          1,
+          7
+        ]
+      ],
+      "sample_count": 16,
+      "fold": 7,
+      "train_samples": 164,
+      "validation_samples": 16,
+      "train_groups": 41,
+      "validation_groups": 4,
+      "epochs_ran": 62
+    },
+    {
+      "accuracy": 0.55,
+      "precision": 0.5384615384615384,
+      "recall": 0.7,
+      "f1_score": 0.6086956521739131,
+      "roc_auc": 0.55,
+      "confusion_matrix": [
+        [
+          4,
+          6
+        ],
+        [
+          3,
+          7
+        ]
+      ],
+      "sample_count": 20,
+      "fold": 8,
+      "train_samples": 160,
+      "validation_samples": 20,
+      "train_groups": 40,
+      "validation_groups": 5,
+      "epochs_ran": 23
+    },
+    {
+      "accuracy": 0.6875,
+      "precision": 0.6666666666666666,
+      "recall": 0.75,
+      "f1_score": 0.7058823529411765,
+      "roc_auc": 0.828125,
+      "confusion_matrix": [
+        [
+          5,
+          3
+        ],
+        [
+          2,
+          6
+        ]
+      ],
+      "sample_count": 16,
+      "fold": 9,
+      "train_samples": 164,
+      "validation_samples": 16,
+      "train_groups": 41,
+      "validation_groups": 4,
+      "epochs_ran": 46
+    },
+    {
+      "accuracy": 0.4375,
+      "precision": 0.4,
+      "recall": 0.25,
+      "f1_score": 0.3076923076923077,
+      "roc_auc": 0.453125,
+      "confusion_matrix": [
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          2
+        ]
+      ],
+      "sample_count": 16,
+      "fold": 10,
+      "train_samples": 164,
+      "validation_samples": 16,
+      "train_groups": 41,
+      "validation_groups": 4,
+      "epochs_ran": 21
+    }
+  ],
+  "cv_mean_and_std": {
+    "accuracy": {
+      "mean": 0.7162499999999999,
+      "std": 0.1321628309657783
+    },
+    "precision": {
+      "mean": 0.7046245421245423,
+      "std": 0.14756583541233842
+    },
+    "recall": {
+      "mean": 0.7375,
+      "std": 0.18152517425659973
+    },
+    "f1_score": {
+      "mean": 0.7157151735732299,
+      "std": 0.16003462920316036
+    },
+    "roc_auc": {
+      "mean": 0.7843125000000001,
+      "std": 0.15542377385447395
+    }
+  },
+  "held_out_test_metrics": {
+    "accuracy": 0.53125,
+    "precision": 0.5384615384615384,
+    "recall": 0.4375,
+    "f1_score": 0.4827586206896552,
+    "roc_auc": 0.578125,
+    "confusion_matrix": [
+      [
+        10,
+        6
+      ],
+      [
+        9,
+        7
+      ]
+    ],
+    "sample_count": 32
+  },
+  "split_counts": {
+    "train": {
+      "total": 180,
+      "real": 90,
+      "mismatched": 90
+    },
+    "validation": {
+      "total": 28,
+      "real": 14,
+      "mismatched": 14
+    },
+    "test": {
+      "total": 32,
+      "real": 16,
+      "mismatched": 16
+    }
+  },
+  "confusion_matrix_order": [
+    "artificially mismatched",
+    "real"
+  ],
+  "model_path": "C:\\Users\\yadavalli charishma\\OneDrive\\Desktop\\ANTIBODY AND ANTIGEN\\Test3\\models\\test3_real_vs_artificial.keras",
+  "selected_by": "minimum validation loss with early stopping",
+  "reference_test3_scores_from_paper_not_model_results": {
+    "accuracy": 0.5374,
+    "precision": 0.5387,
+    "recall": 0.6807,
+    "f1_score": 0.5795,
+    "roc_auc": 0.5069
+  },
+  "test_labels": [
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0
+  ],
+  "test_probabilities": [
+    0.5938754081726074,
+    0.36360964179039,
+    0.37141501903533936,
+    0.5092182755470276,
+    0.4686233401298523,
+    0.5381156206130981,
+    0.6342871189117432,
+    0.3095528483390808,
+    0.6153658628463745,
+    0.7553576231002808,
+    0.6233518123626709,
+    0.7476916313171387,
+    0.2544499337673187,
+    0.7689650058746338,
+    0.13326576352119446,
+    0.15922124683856964,
+    0.14008139073848724,
+    0.5467016696929932,
+    0.24746735394001007,
+    0.1936372071504593,
+    0.41343972086906433,
+    0.05045152083039284,
+    0.21796713769435883,
+    0.09577646851539612,
+    0.4654739201068878,
+    0.36491167545318604,
+    0.48307403922080994,
+    0.37934860587120056,
+    0.6035429239273071,
+    0.49099719524383545,
+    0.8249571919441223,
+    0.5465503334999084
+  ]
+}
